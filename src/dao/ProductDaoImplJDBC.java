@@ -1,6 +1,7 @@
 package dao;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -106,9 +107,48 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	@Override
 	public int insertProduct(Product product) throws SQLException {
-		// TODO RA2-ISSUE-04: inserir name, wholesaler_price, available i stock amb PreparedStatement.
-		throw pending("RA2-ISSUE-04 pendent: implementa insercio amb PreparedStatement.");
-	}
+
+	    if (product == null) {
+	        throw new SQLException("El producto no puede ser nulo.");
+	    }
+
+	    if (product.getName() == null || product.getName().isBlank()) {
+	        throw new SQLException("El nombre no puede estar vacio.");
+	    }
+
+	    if (product.getName().length() > 80) {
+	        throw new SQLException("El nombre no puede superar los 80 caracteres.");
+	    }
+
+	    if (product.getWholesalerPrice() == null
+	            || product.getWholesalerPrice().getValue() < 0) {
+	        throw new SQLException("El precio no puede ser nulo ni negativo.");
+	    }
+
+	    if (product.getStock() < 0) {
+	        throw new SQLException("El stock no puede ser negativo.");
+	    }
+
+	    String sql = "INSERT INTO products (name, wholesaler_price, available, stock) VALUES (?, ?, ?, ?)";
+
+	    try (PreparedStatement stmt = requireConnection().prepareStatement(sql)) {
+
+	        stmt.setString(1, product.getName().trim());
+	        stmt.setDouble(2, product.getWholesalerPrice().getValue());
+	        stmt.setBoolean(3, product.isAvailable());
+	        stmt.setInt(4, product.getStock());
+///
+	        return stmt.executeUpdate();
+
+	    } catch (SQLException e) {
+
+	        if ("23505".equals(e.getSQLState())) {
+	            throw new SQLException("Ya existe un producto con ese nombre.", e);
+	        }
+
+	        throw e;
+	    }
+	} 
 
 	@Override
 	public int updateStock(String name, int newStock) throws SQLException {
@@ -128,10 +168,20 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	@Override
 	public int deleteProduct(String name) throws SQLException {
-		// TODO RA2-ISSUE-06: eliminar per nom i comprovar files afectades.
-		throw pending("RA2-ISSUE-06 pendent: implementa eliminacio controlada.");
+		 requireConnection();
+
+		    String sql = "DELETE FROM products WHERE name = ?";
+
+		    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+		        stmt.setString(1, name);
+		        return stmt.executeUpdate();
+		    }
 	}
 
+	// TODO RA2-ISSUE-06: eliminar per nom i comprovar files afectades.
+
+	
+	
 	@Override
 	public void registerStockChange(String name, int unitsToAdd) throws SQLException {
 		// TODO RA2-ISSUE-09: desactivar autoCommit, actualitzar estoc, inserir historial, commit o rollback.
