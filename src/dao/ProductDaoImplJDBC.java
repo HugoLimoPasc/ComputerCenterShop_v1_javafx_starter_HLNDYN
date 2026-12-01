@@ -113,6 +113,8 @@ public class ProductDaoImplJDBC implements ProductDao {
 	    return products;
 	}
 
+	//prova
+	
 	@Override
 	public Product findProductByName(String name) throws SQLException {
 		// TODO RA2-ISSUE-07: buscar per nom amb PreparedStatement i retornar null si no hi ha resultat.
