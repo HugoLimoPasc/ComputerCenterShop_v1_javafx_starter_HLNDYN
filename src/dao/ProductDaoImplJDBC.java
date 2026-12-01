@@ -10,6 +10,7 @@ import java.sql.Statement;
 import java.sql.PreparedStatement;
 
 import model.Product;
+import model.Amount;
 
 public class ProductDaoImplJDBC implements ProductDao {
 	private static final String DEFAULT_DB_URL = "jdbc:h2:./data/computercenter_v1_starter;AUTO_SERVER=FALSE";
@@ -95,15 +96,45 @@ public class ProductDaoImplJDBC implements ProductDao {
 	@Override
 	public ArrayList<Product> getInventory() throws SQLException {
 		// TODO RA2-ISSUE-07: executar SELECT ordenat i convertir cada fila en Product amb mapProduct().
-		throw pending("RA2-ISSUE-07 pendent: implementa consulta d'inventari i recorregut de ResultSet.");
+		//throw pending("RA2-ISSUE-07 pendent: implementa consulta d'inventari i recorregut de ResultSet.");
+		
+	    String sql = "SELECT * FROM products ORDER BY name";
+
+	    ArrayList<Product> products = new ArrayList<>();
+
+	    try (PreparedStatement pstmt = requireConnection().prepareStatement(sql);
+	         ResultSet rs = pstmt.executeQuery()) {
+
+	        while (rs.next()) {
+	            products.add(mapProduct(rs));
+	        }
+	    }
+
+	    return products;
 	}
 
 	@Override
 	public Product findProductByName(String name) throws SQLException {
 		// TODO RA2-ISSUE-07: buscar per nom amb PreparedStatement i retornar null si no hi ha resultat.
-		throw pending("RA2-ISSUE-07 pendent: implementa consulta parametritzada per nom.");
-	}
+		//throw pending("RA2-ISSUE-07 pendent: implementa consulta parametritzada per nom.");
+		
+	    String sql = "SELECT * FROM products WHERE name = ?";
 
+	    try (PreparedStatement pstmt = requireConnection().prepareStatement(sql)) {
+
+	        pstmt.setString(1, name);
+
+	        try (ResultSet rs = pstmt.executeQuery()) {
+
+	            if (rs.next()) {
+	                return mapProduct(rs);
+	            }
+	        }
+	    }
+
+	    return null;
+	}
+	
 	@Override
 	public int insertProduct(Product product) throws SQLException {
 		// TODO RA2-ISSUE-04: inserir name, wholesaler_price, available i stock amb PreparedStatement.
@@ -150,9 +181,26 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	private Product mapProduct(ResultSet resultSet) throws SQLException {
 		// TODO RA2-ISSUE-07: crear Product amb name, wholesaler_price, available, stock i assignar id.
-		throw pending("RA2-ISSUE-07 pendent: implementa mapatge de ResultSet a Product.");
-	}
+		// throw pending("RA2-ISSUE-07 pendent: implementa mapatge de ResultSet a Product.");
+		
+	    String name = resultSet.getString("name");
+	    double price = resultSet.getDouble("wholesaler_price");
+	    boolean available = resultSet.getBoolean("available");
+	    int stock = resultSet.getInt("stock");
+	    int id = resultSet.getInt("id");
 
+	    Product product = new Product(
+	        name,
+	        new Amount(price),
+	        available,
+	        stock
+	    );
+
+	    product.setId(id);
+
+	    return product;
+	}
+	
 	private SQLFeatureNotSupportedException pending(String message) {
 		return new SQLFeatureNotSupportedException(message);
 	}
