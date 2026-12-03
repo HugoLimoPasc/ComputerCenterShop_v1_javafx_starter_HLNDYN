@@ -1,6 +1,9 @@
 package dao;
 
 import java.sql.Connection;
+import java.sql.CallableStatement;
+import java.sql.Types;
+import java.sql.PreparedStatement;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -292,9 +295,24 @@ public class ProductDaoImplJDBC implements ProductDao {
 	
 	@Override
 	public boolean evaluateStockAlertWithProcedure(int stock) throws SQLException {
-		// TODO RA2-ISSUE-10: cridar STOCK_ALERT_LIMIT amb CallableStatement i parametre d'entrada.
-		throw pending("RA2-ISSUE-10 pendent: implementa procediment o alias amb CallableStatement.");
+
+	    if (stock < 0) {
+	        throw new SQLException("El stock no puede ser negativo.");
+	    }
+
+	    String sql = "{ ? = call STOCK_ALERT_LIMIT(?) }";
+
+	    try (CallableStatement stmt = requireConnection().prepareCall(sql)) {
+
+	        stmt.registerOutParameter(1, Types.INTEGER);
+	        stmt.setInt(2, stock);
+
+	        stmt.execute();
+
+	        return :sstmt.getInt(1) == 1;
+	    }
 	}
+	
 
 	
 	
