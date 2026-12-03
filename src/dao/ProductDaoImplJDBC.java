@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import java.sql.SQLFeatureNotSupportedException;
 import java.util.ArrayList;
 import java.sql.Statement;
+import java.sql.PreparedStatement;
 
 import model.Product;
 
@@ -156,15 +157,35 @@ public class ProductDaoImplJDBC implements ProductDao {
 	@Override
 	public int updateStock(String name, int newStock) throws SQLException {
 		// TODO RA2-ISSUE-05: actualitzar stock i available segons newStock amb PreparedStatement.
-		throw pending("RA2-ISSUE-05 pendent: implementa actualitzacio d'estoc.");
+	    String sql = "UPDATE products SET stock = ?, available = ? WHERE name = ?";
+
+	    try (PreparedStatement ps = requireConnection().prepareStatement(sql)) {
+
+	        ps.setInt(1, newStock);
+	        ps.setBoolean(2, newStock > 0);
+	        ps.setString(3, name);
+
+	        return ps.executeUpdate();
+	    }
+		//throw pending("RA2-ISSUE-05 pendent: implementa actualitzacio d'estoc.");
 	}
 
 	@Override
 	public int deleteProduct(String name) throws SQLException {
-		// TODO RA2-ISSUE-06: eliminar per nom i comprovar files afectades.
-		throw pending("RA2-ISSUE-06 pendent: implementa eliminacio controlada.");
+		 requireConnection();
+
+		    String sql = "DELETE FROM products WHERE name = ?";
+
+		    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+		        stmt.setString(1, name);
+		        return stmt.executeUpdate();
+		    }
 	}
 
+	// TODO RA2-ISSUE-06: eliminar per nom i comprovar files afectades.
+
+	
+	
 	@Override
 	public void registerStockChange(String name, int unitsToAdd) throws SQLException {
 		// TODO RA2-ISSUE-09: desactivar autoCommit, actualitzar estoc, inserir historial, commit o rollback.
@@ -187,9 +208,10 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	        stmt.execute();
 
-	        return stmt.getInt(1) == 1;
+	        return :sstmt.getInt(1) == 1;
 	    }
 	}
+	
 
 	public static int stockAlertLimit(int stock) {
 		return stock < 5 ? 1 : 0;
