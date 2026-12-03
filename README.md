@@ -47,8 +47,13 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 ### M2 · Operacions relacionals principals
 
+<<<<<<< HEAD
 - [X] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
 - [X] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
+=======
+- [x] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
+- [ ] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
+>>>>>>> bd90b59445c58a1320920b8e1e3051ce2b2bdd74
 - [x] [RA2-ISSUE-06 · Eliminació controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
 - [x] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
 
@@ -94,7 +99,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: **He implementat el mètode connect() per crear la connexió JDBC amb H2 utilitzant DriverManager.**
 - Ús d'IA, si n'hi ha hagut: **	S'ha configurat la connexió JDBC utilitzant la URL, l'usuari i la contrasenya definits, i verificat que el connector estava correctament declarat al pom.xml.**
 
-### RA2-ISSUE-03 · Estructura relacional
+### RA2-ISSUE-03 · Implementar estructura relacional
 
 - Estat: **comprovat**.
 - Persona que l'ha iniciat: Hugo Limoso Pascual.
@@ -121,6 +126,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: Funcionament del PreparedStatement, assignació de paràmetres, validació de dades, retorn de files afectades i tancament automàtic de recursos.
 - Ús d'IA: ChatGPT ha ajudat a implementar el mètode i les validacions. Hem comprovat el funcionament amb Eclipse i H2.
 
+<<<<<<< HEAD
 
 
 ### RA2-ISSUE-05 · [*Implementar actualització d'estoc*]
@@ -137,6 +143,8 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Ús d'IA, si n'hi ha hagut: **[En el meu cas l'he utilitzat per rebre orientació sobre la implementació de updateStock i s'ha revisat el codi i s'ha comprovat el funcionament de la implementació]**
 
 
+=======
+>>>>>>> bd90b59445c58a1320920b8e1e3051ce2b2bdd74
 ### RA2-ISSUE-06 · [*Implementar eliminacio controlada*]
 
 - Estat: **comprovat**
