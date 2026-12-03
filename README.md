@@ -1,4 +1,3 @@
-# ComputerCenterShop — pràctica integradora RA2
 
 > **Plantilla de l'equip.** Copieu aquest fitxer al vostre repositori de treball i completeu-lo a mesura que avanceu. No inclou solucions de codi: les decisions, proves i explicacions han de ser vostres.
 
