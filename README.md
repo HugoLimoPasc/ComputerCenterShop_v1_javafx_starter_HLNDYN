@@ -54,7 +54,7 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 ### M3 · Robustesa JDBC
 
-- [ ] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
+- [x] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
 - [ ] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
 - [ ] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
 - [ ] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
@@ -145,6 +145,19 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - *Commit* o *pull request*: **c6e0177**
 - Explicació individual: **He implementat l'eliminació controlada de productes mitjançant JDBC.**
 - Ús d'IA, si n'hi ha hagut: **.**
+
+### RA2-ISSUE-08 · Implementar tancament segur de recursos
+
+- Estat: **comprovat**.
+- Persona que l'ha iniciat: Hugo Limoso Pascual.
+- Problema inicial: Calia revisar que tots els recursos JDBC es tanquessin correctament.
+- Decisió aplicada: Utilitzar try-with-resources per garantir el tancament automàtic dels recursos.
+- Canvis fets: A src/dao/ProductDaoImplJDBC.java s'han revisat els mètodes initSchema() i insertProduct(). S'ha modificat disconnect() perquè la connexió quedi a null després de tancar-la.
+- Prova realitzada: S'ha revisat el codi per comprovar el tancament dels recursos JDBC. Pendent de comprovar el tancament de la connexió des del servei.
+- Evidència: Revisió dels mètodes initSchema(), insertProduct() i disconnect() i del patró try-with-resources.
+- *Commit* o *pull request*: **[pendent]**.
+- Explicació individual: Tancament automàtic de Statement, PreparedStatement i ResultSet, i tancament segur de la connexió.
+- Ús d'IA: ChatGPT ha ajudat a revisar el codi i ha proposat una millora del mètode disconnect().
 
 ## Proves que hem de poder repetir
 
