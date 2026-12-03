@@ -47,15 +47,15 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 ### M2 · Operacions relacionals principals
 
-- [ ] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
-- [ ] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
+- [X] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
+- [X] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
 - [x] [RA2-ISSUE-06 · Eliminació controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
 - [ ] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
 
 ### M3 · Robustesa JDBC
 
 - [ ] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
-- [ ] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
+- [X] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
 - [ ] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
 - [ ] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
 
@@ -79,7 +79,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència:**Aquesta es la ruta ComputerCenterShop_v1_javafx_starter_HLNDYN\img\ISSUE-01**
 - *Commit* o *pull request*: **7df597b**
 - Explicació individual: **He revisat la configuració inicial del projecte, les dependències JDBC i l'execució de la demo per identificar el primer issue pendent.**
-- Ús d'IA, si n'hi ha hagut: **.**
+- Ús d'IA, si n'hi ha hagut: **No la fem servir **
 
 ### RA2-ISSUE-02 · *Implementar connector, URL i connexio*
 
@@ -92,7 +92,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **Aquesta es la ruta ComputerCenterShop_v1_javafx_starter_HLNDYN\img\ISSUE-02**
 - *Commit* o *pull request*: **10335e4**
 - Explicació individual: **He implementat el mètode connect() per crear la connexió JDBC amb H2 utilitzant DriverManager.**
-- Ús d'IA, si n'hi ha hagut: **.**
+- Ús d'IA, si n'hi ha hagut: **	S'ha configurat la connexió JDBC utilitzant la URL, l'usuari i la contrasenya definits, i verificat que el connector estava correctament declarat al pom.xml.**
 
 ### RA2-ISSUE-03 · Estructura relacional
 
@@ -108,6 +108,35 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Ús d'IA: ChatGPT ha proposat codi i ajudat a resoldre errors. Hem comprovat el resultat amb Eclipse i H2. Cal confirmar amb el professorat si la proposta de codi és compatible amb IA-1.
 
 
+### RA2-ISSUE-04 · Implementar insercio amb PreparedStatement
+
+- Estat: **comprovat**.
+- Persona que l'ha iniciat: Hugo Limoso Pascual.
+- Problema inicial: insertProduct() no estava implementat i no es podien inserir productes a la base de dades.
+- Decisió aplicada: Implementar la inserció de productes amb PreparedStatement i try-with-resources, utilitzant una consulta parametritzada.
+- Canvis fets: A src/dao/ProductDaoImplJDBC.java s'ha implementat el mètode insertProduct(). S'han afegit validacions per evitar noms duplicats o buits, preus negatius, estoc negatiu i productes nuls. El mètode retorna - les files afectades amb executeUpdate().
+- Prova realitzada: Hem inserit productes des de l'aplicació i comprovat amb H2 que es guarden correctament. També hem comprovat que no es permeten noms duplicats, preus negatius ni estoc negatiu.
+- Evidència: Captures de pantalla guardades a img/ISSUE-04.
+- Commit o pull request: [84eefcd](https://github.com/HugoLimoPasc/ComputerCenterShop_v1_javafx_starter_HLNDYN/commit/84eefcd).
+- Explicació individual: Funcionament del PreparedStatement, assignació de paràmetres, validació de dades, retorn de files afectades i tancament automàtic de recursos.
+- Ús d'IA: ChatGPT ha ajudat a implementar el mètode i les validacions. Hem comprovat el funcionament amb Eclipse i H2.
+
+
+
+### RA2-ISSUE-05 · [*Implementar actualització d'estoc*]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Yoselin Necpas]**
+- Problema inicial: **[El mètode updateStock() no estava implementat i no permetia modificar l'estoc dels productes a la base de dades.]**
+- Decisió aplicada: **[Hem decidit utilitzar una consulta SQL UPDATE amb PreparedStatement per actualitzar el camp stock i modificar automàticament la disponibilitat (available) segons les unitats disponibles.]**
+- Canvis fets: **[He fet als canvis al fitxer ProductDaoImplJDBC.java, també he implementat el mètode updateStock() i s'ha afegit l'import de PreparedStatement.]**
+- Prova realitzada: **[He provat l'actualització de l'estoc d'un producte. En establir l'estoc a 0, el camp available passa a false, i quan l'estoc és superior a 0, passa a true.]**
+- Evidència: **[Aquesta es la ruta ComputerCenterShop_v1_javafx_starter_HLNDYN\img\ISSUE-06 i es pot veure el missatge de que l'estoc ha sigut actulitzat.]**
+- *Commit* o *pull request*: **[]**
+- Explicació individual: **[El funcionament de PreparedStatement, l'ús dels paràmetres amb setInt(), setBoolean() i setString(), i el retorn de executeUpdate() per saber quantes files s'han modificat.]**
+- Ús d'IA, si n'hi ha hagut: **[En el meu cas l'he utilitzat per rebre orientació sobre la implementació de updateStock i s'ha revisat el codi i s'ha comprovat el funcionament de la implementació]**
+
+
 ### RA2-ISSUE-06 · [*Implementar eliminacio controlada*]
 
 - Estat: **comprovat**
@@ -120,6 +149,31 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - *Commit* o *pull request*: **c6e0177**
 - Explicació individual: **He implementat l'eliminació controlada de productes mitjançant JDBC.**
 - Ús d'IA, si n'hi ha hagut: **.**
+
+
+
+### RA2-ISSUE-09 · [*Implementar transaccio commit/rollback*]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Nerea Diego**
+- Problema inicial: **El mètode `registerStockChange()` no gestionava transaccions.**
+- Decisió aplicada: **He implementat una transacció amb `commit()` i `rollback()`.**
+- Canvis fets: **He actualitzat l'estoc i he registrat el canvi a `inventory_history` dins de la mateixa transacció.**
+- Prova realitzada: **He afegit unitats a un producte i he comprovat que l'estoc s'actualitza correctament i es confirma la transacció.**
+- Evidència: **Aquesta es la ruta ComputerCenterShop_v1_javafx_starter_HLNDY\img\ISSUE-09**
+- *Commit* o *pull request*: ****
+- Explicació individual: **He fet que les operacions relacionades amb l'estoc es realitzin de manera segura.**
+- Ús d'IA, si n'hi ha hagut: **He utilitzat IA com a suport per entendre millor el funcionament de les transaccions JDBC.**
+
+
+
+
+
+
+
+
+
+
 
 ## Proves que hem de poder repetir
 
