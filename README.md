@@ -148,7 +148,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **Aquesta es la ruta ComputerCenterShop_v1_javafx_starter_HLNDY\img\ISSUE-06**
 - *Commit* o *pull request*: **c6e0177**
 - Explicació individual: **He implementat l'eliminació controlada de productes mitjançant JDBC.**
-- Ús d'IA, si n'hi ha hagut: **.**
+- Ús d'IA, si n'hi ha hagut: **A**
 
 
 
