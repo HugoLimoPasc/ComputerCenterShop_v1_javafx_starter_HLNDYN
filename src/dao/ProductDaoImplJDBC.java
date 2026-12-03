@@ -8,7 +8,7 @@ import java.sql.SQLFeatureNotSupportedException;
 import java.util.ArrayList;
 import java.sql.Statement;
 import java.sql.PreparedStatement;
-
+//comentario
 import model.Product;
 import model.Amount;
 
