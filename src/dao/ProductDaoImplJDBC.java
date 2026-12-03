@@ -113,7 +113,7 @@ public class ProductDaoImplJDBC implements ProductDao {
 	    return products;
 	}
 
-	//prova2
+	//prova
 	
 	@Override
 	public Product findProductByName(String name) throws SQLException {
