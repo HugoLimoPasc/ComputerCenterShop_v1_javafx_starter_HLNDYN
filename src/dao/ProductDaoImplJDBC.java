@@ -208,11 +208,10 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	        stmt.execute();
 
-	        return :sstmt.getInt(1) == 1;
+	        return stmt.getInt(1) == 1;
 	    }
 	}
 	
-
 	public static int stockAlertLimit(int stock) {
 		return stock < 5 ? 1 : 0;
 	}

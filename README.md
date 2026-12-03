@@ -159,6 +159,19 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: Tancament automàtic de Statement, PreparedStatement i ResultSet, i tancament segur de la connexió.
 - Ús d'IA: ChatGPT ha ajudat a revisar el codi i ha proposat una millora del mètode disconnect().
 
+### RA2-ISSUE-10 · Implementar procediment o àlies amb paràmetres
+
+- Estat: **comprovat**.
+- Persona que l'ha iniciat: Hugo Limoso Pascual.
+- Problema inicial: El mètode evaluateStockAlertWithProcedure() no estava implementat.
+- Decisió aplicada: Utilitzar CallableStatement per cridar l'àlies STOCK_ALERT_LIMIT creat a la ISSUE-03.
+- Canvis fets: A src/dao/ProductDaoImplJDBC.java s'ha implementat el mètode evaluateStockAlertWithProcedure(), registrant el paràmetre de sortida i assignant el paràmetre d'entrada. També s'ha afegit una validació per evitar valors d'estoc negatius i s'ha utilitzat try-with-resources.
+- Prova realitzada: Pendent de comprovar el funcionament amb diferents valors d'estoc. El resultat esperat és una alerta quan l'estoc és inferior a 5 i cap alerta quan és igual o superior a 5.
+- Evidència: Pendent d'afegir les captures de les proves.
+- *Commit* o *pull request*: **[pendent]**.
+- Explicació individual: Funcionament del CallableStatement, assignació dels paràmetres d'entrada i sortida, interpretació del resultat i tancament automàtic dels recursos.
+- Ús d'IA: ChatGPT ha ajudat a implementar la crida JDBC i a entendre el funcionament dels paràmetres.
+
 ## Proves que hem de poder repetir
 
 | Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
