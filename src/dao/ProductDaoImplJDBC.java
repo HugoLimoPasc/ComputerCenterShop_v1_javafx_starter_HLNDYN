@@ -324,7 +324,7 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	    return product;
 	}
-
+//
 
 	
 	
