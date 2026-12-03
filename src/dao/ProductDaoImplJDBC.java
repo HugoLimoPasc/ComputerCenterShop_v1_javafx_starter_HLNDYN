@@ -1,7 +1,6 @@
 package dao;
 
 import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -9,8 +8,9 @@ import java.sql.SQLFeatureNotSupportedException;
 import java.util.ArrayList;
 import java.sql.Statement;
 import java.sql.PreparedStatement;
-
+//comentario
 import model.Product;
+import model.Amount;
 
 public class ProductDaoImplJDBC implements ProductDao {
 	private static final String DEFAULT_DB_URL = "jdbc:h2:./data/computercenter_v1_starter;AUTO_SERVER=FALSE";
@@ -98,64 +98,108 @@ public class ProductDaoImplJDBC implements ProductDao {
 	@Override
 	public ArrayList<Product> getInventory() throws SQLException {
 		// TODO RA2-ISSUE-07: executar SELECT ordenat i convertir cada fila en Product amb mapProduct().
-		throw pending("RA2-ISSUE-07 pendent: implementa consulta d'inventari i recorregut de ResultSet.");
-	}
+		//throw pending("RA2-ISSUE-07 pendent: implementa consulta d'inventari i recorregut de ResultSet.");
+		String sql = "SELECT * FROM products ORDER BY name";
 
+	    ArrayList<Product> products = new ArrayList<>();
+
+	    try (PreparedStatement pstmt = requireConnection().prepareStatement(sql);
+	         ResultSet rs = pstmt.executeQuery()) {
+
+	        while (rs.next()) {
+	            products.add(mapProduct(rs));
+	        }
+	    }
+
+	    return products;
+	}
+	
+
+	
+	
 	@Override
 	public Product findProductByName(String name) throws SQLException {
 		// TODO RA2-ISSUE-07: buscar per nom amb PreparedStatement i retornar null si no hi ha resultat.
-		throw pending("RA2-ISSUE-07 pendent: implementa consulta parametritzada per nom.");
-	}
+		//throw pending("RA2-ISSUE-07 pendent: implementa consulta parametritzada per nom.");
+		String sql = "SELECT * FROM products WHERE name = ?";
 
-	@Override
-	public int insertProduct(Product product) throws SQLException {
+	    try (PreparedStatement pstmt = requireConnection().prepareStatement(sql)) {
 
-	    if (product == null) {
-	        throw new SQLException("El producto no puede ser nulo.");
-	    }
+	        pstmt.setString(1, name);
 
-	    if (product.getName() == null || product.getName().isBlank()) {
-	        throw new SQLException("El nombre no puede estar vacio.");
-	    }
+	        try (ResultSet rs = pstmt.executeQuery()) {
 
-	    if (product.getName().length() > 80) {
-	        throw new SQLException("El nombre no puede superar los 80 caracteres.");
-	    }
-
-	    if (product.getWholesalerPrice() == null
-	            || product.getWholesalerPrice().getValue() < 0) {
-	        throw new SQLException("El precio no puede ser nulo ni negativo.");
-	    }
-
-	    if (product.getStock() < 0) {
-	        throw new SQLException("El stock no puede ser negativo.");
-	    }
-
-	    String sql = "INSERT INTO products (name, wholesaler_price, available, stock) VALUES (?, ?, ?, ?)";
-
-	    try (PreparedStatement stmt = requireConnection().prepareStatement(sql)) {
-
-	        stmt.setString(1, product.getName().trim());
-	        stmt.setDouble(2, product.getWholesalerPrice().getValue());
-	        stmt.setBoolean(3, product.isAvailable());
-	        stmt.setInt(4, product.getStock());
-///
-	        return stmt.executeUpdate();
-
-	    } catch (SQLException e) {
-
-	        if ("23505".equals(e.getSQLState())) {
-	            throw new SQLException("Ya existe un producto con ese nombre.", e);
+	            if (rs.next()) {
+	                return mapProduct(rs);
+	            }
 	        }
-
-	        throw e;
 	    }
-	} 
 
+	    return null;
+	}
+	
+
+	
+	
+
+		@Override
+		public int insertProduct(Product product) throws SQLException {
+
+    if (product == null) {
+        throw new SQLException("El producto no puede ser nulo.");
+    }
+
+
+    if (product.getName() == null || product.getName().isBlank()) {
+        throw new SQLException("El nombre no puede estar vacío.");
+    }
+
+    if (product.getName().length() > 80) {
+        throw new SQLException("El nombre no puede superar los 80 caracteres.");
+    }
+
+
+    if (product.getWholesalerPrice() == null
+            || product.getWholesalerPrice().getValue() < 0) {
+        throw new SQLException("El precio no puede ser nulo ni negativo.");
+    }
+
+
+    if (product.getStock() < 0) {
+        throw new SQLException("El stock no puede ser negativo.");
+    }
+
+    String sql = "INSERT INTO products "
+            + "(name, wholesaler_price, available, stock) "
+            + "VALUES (?, ?, ?, ?)";
+
+    try (PreparedStatement stmt = requireConnection().prepareStatement(sql)) {
+
+        stmt.setString(1, product.getName().trim());
+        stmt.setDouble(2, product.getWholesalerPrice().getValue());
+        stmt.setBoolean(3, product.isAvailable());
+        stmt.setInt(4, product.getStock());
+
+        return stmt.executeUpdate();
+
+    } catch (SQLException e) {
+        if ("23505".equals(e.getSQLState())) {
+            throw new SQLException(
+                    "Ya existe un producto con ese nombre.", e);
+        }
+
+        throw e;
+    }
+}
+
+
+	
+	
+	
 	@Override
 	public int updateStock(String name, int newStock) throws SQLException {
 		// TODO RA2-ISSUE-05: actualitzar stock i available segons newStock amb PreparedStatement.
-	    String sql = "UPDATE products SET stock = ?, available = ? WHERE name = ?";
+		String sql = "UPDATE products SET stock = ?, available = ? WHERE name = ?";
 
 	    try (PreparedStatement ps = requireConnection().prepareStatement(sql)) {
 
@@ -167,6 +211,12 @@ public class ProductDaoImplJDBC implements ProductDao {
 	    }
 		//throw pending("RA2-ISSUE-05 pendent: implementa actualitzacio d'estoc.");
 	}
+	
+	
+	
+	
+	
+	
 
 	@Override
 	public int deleteProduct(String name) throws SQLException {
@@ -184,27 +234,102 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	
 	
+	
+	
+	
 	@Override
 	public void registerStockChange(String name, int unitsToAdd) throws SQLException {
 		// TODO RA2-ISSUE-09: desactivar autoCommit, actualitzar estoc, inserir historial, commit o rollback.
-		throw pending("RA2-ISSUE-09 pendent: implementa transaccio commit/rollback.");
+		//throw pending("RA2-ISSUE-09 pendent: implementa transaccio commit/rollback.");
+		
+		Connection conn = requireConnection();
+
+	    boolean previousAutoCommit = conn.getAutoCommit();
+
+	    try {
+	        conn.setAutoCommit(false);
+
+	        Product product = findProductByName(name);
+
+	        if (product == null) {
+	            throw new SQLException("Producto no encontrado: " + name);
+	        }
+
+	        int newStock = product.getStock() + unitsToAdd;
+
+	        updateStock(name, newStock);
+
+	        String sql =
+	            "INSERT INTO inventory_history " +
+	            "(product_id, action, quantity) " +
+	            "VALUES (?, ?, ?)";
+
+	        try (PreparedStatement ps =
+	                 conn.prepareStatement(sql)) {
+
+	            ps.setInt(1, product.getId());
+	            ps.setString(2, "STOCK_UPDATE");
+	            ps.setInt(3, unitsToAdd);
+
+	            ps.executeUpdate();
+	        }
+
+	        conn.commit();
+
+	    } catch (SQLException e) {
+
+	        conn.rollback();
+	        throw e;
+
+	    } finally {
+
+	        conn.setAutoCommit(previousAutoCommit);
+	    }
 	}
 
+	
+	
+	
 	@Override
 	public boolean evaluateStockAlertWithProcedure(int stock) throws SQLException {
 		// TODO RA2-ISSUE-10: cridar STOCK_ALERT_LIMIT amb CallableStatement i parametre d'entrada.
 		throw pending("RA2-ISSUE-10 pendent: implementa procediment o alias amb CallableStatement.");
 	}
 
+	
+	
+	
 	public static int stockAlertLimit(int stock) {
 		return stock < 5 ? 1 : 0;
 	}
 
+	
+	
+	
 	private Product mapProduct(ResultSet resultSet) throws SQLException {
 		// TODO RA2-ISSUE-07: crear Product amb name, wholesaler_price, available, stock i assignar id.
-		throw pending("RA2-ISSUE-07 pendent: implementa mapatge de ResultSet a Product.");
+		//throw pending("RA2-ISSUE-07 pendent: implementa mapatge de ResultSet a Product.");
+		String name = resultSet.getString("name");
+	    double price = resultSet.getDouble("wholesaler_price");
+	    boolean available = resultSet.getBoolean("available");
+	    int stock = resultSet.getInt("stock");
+	    int id = resultSet.getInt("id");
+
+	    Product product = new Product(
+	        name,
+	        new Amount(price),
+	        available,
+	        stock
+	    );
+
+	    product.setId(id);
+
+	    return product;
 	}
 
+
+	
+	
 	private SQLFeatureNotSupportedException pending(String message) {
 		return new SQLFeatureNotSupportedException(message);
 	}
