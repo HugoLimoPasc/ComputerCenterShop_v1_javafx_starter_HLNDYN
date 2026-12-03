@@ -145,6 +145,19 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: **He implementat l'eliminació controlada de productes mitjançant JDBC.**
 - Ús d'IA, si n'hi ha hagut: **.**
 
+### RA2-ISSUE-07 · [*Implementar consultes i mapatge ResultSet*]
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **[Yoselin Necpas]**
+- Problema inicial: **[Els mètodes getInventory(), findProductByName() i mapProduct() no estaven implementats i no permetien consultar els productes de la base de dades ni obtenir-los com a objectes Product.]**
+- Decisió aplicada: **[Hem decidit utilitzar consultes SQL amb PreparedStatement i ResultSet per poder consultar els productes de la base de dades i transformar les dades obtingudes en objectes Product.]**
+- Canvis fets: **[He fet els canvis al fitxer ProductDaoImplJDBC.java. He implementat els mètodes getInventory(), findProductByName() i mapProduct(), i també he afegit els imports necessaris de PreparedStatement i Amount.]**
+- Prova realitzada: **[He provat la consulta de tots els productes de l'inventari i també la cerca d'un producte pel seu nom. He comprovat que les dades es recuperen correctament i es transformen en objectes Product.]**
+- Evidència: **[Aquesta es la ruta ComputerCenterShop_v1_javafx_starter_HLNDYN\img\ISSUE-07]**
+- *Commit* o *pull request*: **[]**
+- Explicació individual: **[ El funcionament de PreparedStatement i ResultSet, com es recorren els resultats amb while (rs.next()), com es transformen les dades en objectes Product amb mapProduct() i com es tanquen els recursos amb try-with-resources.]**
+- Ús d'IA, si n'hi ha hagut: **[ En el meu cas l'he utilitzat per rebre orientació sobre la implementació dels tres mètodes, sobretot per transformar les dades del ResultSet en objectes Product i solucionar alguns errors que m'han aparegut.]**
+
 ### RA2-ISSUE-08 · Implementar tancament segur de recursos
 
 - Estat: **comprovat**.
