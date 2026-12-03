@@ -33,9 +33,11 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	@Override
 	public void disconnect() throws SQLException {
-		if (conn != null && !conn.isClosed()) {
-			conn.close();
-		}
+	    if (conn != null && !conn.isClosed()) {
+	        conn.close();
+	    }
+
+	    conn = null;
 	}
 
 
