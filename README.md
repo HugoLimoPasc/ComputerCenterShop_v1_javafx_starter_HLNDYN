@@ -163,7 +163,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Evidència: **Aquesta es la ruta ComputerCenterShop_v1_javafx_starter_HLNDY\img\ISSUE-09**
 - *Commit* o *pull request*: ****
 - Explicació individual: **He fet que les operacions relacionades amb l'estoc es realitzin de manera segura.**
-- Ús d'IA, si n'hi ha hagut: **He utilitzat IA com a suport per entendre millor el funcionament de les transaccions JDBC.**
+- Ús d'IA, si n'hi ha hagut: **He utilitzat IA com a suport per entendre millor el funcionament de les transaccions JDBC. **
 
 
 
