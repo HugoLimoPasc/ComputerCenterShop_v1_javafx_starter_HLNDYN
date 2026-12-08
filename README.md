@@ -177,7 +177,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 ### RA2-ISSUE-12 · Documentar execució i configuració
 
 - Estat: **comprovat**
-- Persona que l'ha iniciat: **Yoselin Necpas **
+- Persona que l'ha iniciat: **Yoselin Necpas**
 - Problema inicial: ** En aquest cas faltar documentar de manera clara com configurar i executar el projecte, quin connector utilitza i quines limitacions té la pràctica.**
 - Decisió aplicada: **Hem decidit completar el README amb la informació necessària per poder executar el projecte i entendre com funciona la connexió amb la base de dades.**
 - Canvis fets: **He actualitzat la documentació del README.md, afegint informació sobre la configuració de Java, JavaFX, Maven i H2, el connector JDBC utilitzat i les instruccions per executar l'aplicació des d'Eclipse. També hem indicat les issues de codi treballades i les tecnologies que no formen part de la pràctica.**
