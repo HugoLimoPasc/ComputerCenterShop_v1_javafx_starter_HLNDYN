@@ -22,6 +22,8 @@ El repositori ha de mostrar el procés de treball real de l'equip. No es tracta 
 - Connector utilitzat: JDBC de H2 (`org.h2.Driver`)
 - Entorn de desenvolupament: Eclipse, Java 25, JavaFX 25.0.4 i Maven
 - Comandament o acció que fem servir per comprovar l'execució: Eclipse → Run As → Maven build... → `clean javafx:run`
+- Connexió amb la base de dades H2 es configura amb aquestes dades: URL: jdbc:h2:./data/computercenter_v1_starter;AUTO_SERVER=FALSE.→ Usuari: sa → Contrasenya: buida
+- Issues de codi treballades: RA2-ISSUE-04, RA2-ISSUE-05, RA2-ISSUE-06, RA2-ISSUE-07,RA2-ISSUE-08, RA2-ISSUE-09.	
 
 > No incorporeu ORM, Hibernate, ObjectDB, MongoDB, serveis externs ni persistència principal en fitxers. Aquests elements no formen part de RA2.
 
@@ -49,7 +51,7 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 - [x] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
 - [ ] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
 - [x] [RA2-ISSUE-06 · Eliminació controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
-- [ ] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
+- [x] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
 
 ### M3 · Robustesa JDBC
 
@@ -60,7 +62,7 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 
 ### M4 · Documentació i tancament
 
-- [ ] [RA2-ISSUE-12 · Documentar l'execució i la configuració](issues/RA2-ISSUE-12-documentar-execucio-configuracio.md)
+- [x] [RA2-ISSUE-12 · Documentar l'execució i la configuració](issues/RA2-ISSUE-12-documentar-execucio-configuracio.md)
 - [ ] [RA2-ISSUE-13 · Preparar el lliurament de la pràctica](issues/RA2-ISSUE-13-lliurament-practica-integradora.md)
 
 ## Registre de treball
@@ -170,6 +172,20 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - *Commit* o *pull request*: **68c1041**.
 - Explicació individual: Tancament automàtic de Statement, PreparedStatement i ResultSet, i tancament segur de la connexió.
 - Ús d'IA: ChatGPT ha ajudat a revisar el codi i ha proposat una millora del mètode disconnect().
+
+
+### RA2-ISSUE-12 · Documentar execució i configuració
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Yoselin Necpas**
+- Problema inicial: ** En aquest cas faltar documentar de manera clara com configurar i executar el projecte, quin connector utilitza i quines limitacions té la pràctica.**
+- Decisió aplicada: **Hem decidit completar el README amb la informació necessària per poder executar el projecte i entendre com funciona la connexió amb la base de dades.**
+- Canvis fets: **He actualitzat la documentació del README.md, afegint informació sobre la configuració de Java, JavaFX, Maven i H2, el connector JDBC utilitzat i les instruccions per executar l'aplicació des d'Eclipse. També hem indicat les issues de codi treballades i les tecnologies que no formen part de la pràctica.**
+- Prova realitzada: **He revisat les instruccions del README i he comprovat que el projecte es pot executar des d'Eclipse amb l'opció Maven build i el comandament clean javafx:run.**
+- Evidència: **README.md del repositori, apartats «Punt de partida», on es troba la informació de configuració, execució i limitacions del projecte.**
+- Commit o pull request: **[]**
+- Explicació individual: **He documentat els passos necessaris per executar el projecte, la configuració de la connexió JDBC amb H2 i les limitacions que hem de respectar en aquesta pràctica.**
+- Ús d'IA, si n'hi ha hagut: **En el meu cas he utilitzat ChatGPT per rebre orientació sobre quina informació havia d'incloure a la documentació i com acabar d'organitzar-la.**
 
 ## Proves que hem de poder repetir
 
