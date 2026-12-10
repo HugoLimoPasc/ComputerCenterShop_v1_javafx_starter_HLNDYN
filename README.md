@@ -1,4 +1,4 @@
-
+# ComputerCenterShop — pràctica integradora RA2
 > **Plantilla de l'equip.** Copieu aquest fitxer al vostre repositori de treball i completeu-lo a mesura que avanceu. No inclou solucions de codi: les decisions, proves i explicacions han de ser vostres.
 
 ## Fitxa de l'equip
@@ -7,7 +7,7 @@
 - Repositori compartit: https://github.com/HugoLimoPasc/ComputerCenterShop_v1_javafx_starter_HLNDYN
 - Branca de treball habitual: 'main'
 - Data d'inici: 2026-11-10
-- Última actualització: 2026-11-26
+- Última actualització: 2026-12-10
 
 ## Propòsit del projecte
 
@@ -181,9 +181,9 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Problema inicial: El mètode registerStockChange() no estava implementat.
 - Decisió aplicada: Utilitzar una transacció JDBC per actualitzar l'estoc i registrar el canvi a l'historial.
 - Canvis fets: A src/dao/ProductDaoImplJDBC.java s'ha implementat el mètode registerStockChange(). Es guarda el valor anterior d'autoCommit, es desactiva, es busca el producte, s'actualitza l'estoc i s'insereix el registre a inventory_history. Es fa commit si tot va bé i rollback si hi ha un error SQL. Al finally es restaura el valor anterior d'autoCommit.
-- Prova realitzada: Pendent de comprovar el cas correcte i un error controlat durant la inserció a l'historial per verificar que es desfà el canvi d'estoc. També cal comprovar que es restaura autoCommit.
-- Evidència: Pendent d'afegir les captures de les dues proves.
-- *Commit* o *pull request*: 605f04f
+- Prova realitzada: Hem comprovat que el commit actualitza l'estoc i registra el canvi a l'historial. En provocar un error controlat, el rollback recupera l'estoc anterior i no afegeix cap registre. També hem comprovat que es restaura autoCommit.
+- Evidència: Captures de les proves de commit, rollback i restauració d'autoCommit (img/ISSUE-09; pendent de verificar els fitxers).
+- *Commit* o *pull request*: Pendent d'afegir l'identificador.
 - Explicació individual: Funcionament de les transaccions JDBC, commit, rollback i restauració d'autoCommit.
 - Ús d'IA: ChatGPT ha ajudat a revisar el codi i a redactar aquest apartat.
 
@@ -194,8 +194,8 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Problema inicial: El mètode evaluateStockAlertWithProcedure() no estava implementat.
 - Decisió aplicada: Utilitzar CallableStatement per cridar l'àlies STOCK_ALERT_LIMIT creat a la ISSUE-03.
 - Canvis fets: A src/dao/ProductDaoImplJDBC.java s'ha implementat el mètode evaluateStockAlertWithProcedure(), registrant el paràmetre de sortida i assignant el paràmetre d'entrada. També s'ha afegit una validació per evitar valors d'estoc negatius i s'ha utilitzat try-with-resources.
-- Prova realitzada: Pendent de comprovar el funcionament amb diferents valors d'estoc. El resultat esperat és una alerta quan l'estoc és inferior a 5 i cap alerta quan és igual o superior a 5.
-- Evidència: Pendent d'afegir les captures de les proves.
+- Prova realitzada: Hem comprovat l'àlies amb SCRIPT NODATA i hem provat l'alerta amb estoc 3, sense alerta amb estoc 5 i l'error amb estoc negatiu.
+- Evidència: Captures de les proves a img/ISSUE-10 (pendent de verificar els fitxers).
 - *Commit* o *pull request*: **[0383a4b]**.
 - Explicació individual: Funcionament del CallableStatement, assignació dels paràmetres d'entrada i sortida, interpretació del resultat i tancament automàtic dels recursos.
 - Ús d'IA: ChatGPT ha ajudat a implementar la crida JDBC i a entendre el funcionament dels paràmetres.
@@ -207,8 +207,8 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Problema inicial: Els missatges d'error no sempre eren prou clars i la connexió podia quedar oberta si fallava la inicialització de la base de dades.
 - Decisió aplicada: Millorar els missatges d'error i conservar les excepcions originals.
 - Canvis fets: S'ha modificat connect() a ProductDaoImplJDBC.java, el constructor de ProductJdbcService.java i la gestió d'errors de ShopController.java. També s'ha afegit el tancament de la connexió en cas d'error SQL durant la inicialització.
-- Prova realitzada: Pendent de comprovar una URL incorrecta i diferents errors de validació i operacions des de l'aplicació.
-- Evidència: Pendent d'afegir les captures a img/ISSUE-11.
+- Prova realitzada: Hem comprovat una URL incorrecta, nom buit, producte duplicat i valor numèric incorrecte. Després dels errors hem comprovat que l'aplicació continua funcionant.
+- Evidència: Captures de les proves a img/ISSUE-11 (pendent de verificar els fitxers).
 - *Commit* o *pull request*: **7ad12a5**.
 - Explicació individual: Gestió d'excepcions amb try-catch, missatges d'error comprensibles, conservació de la causa original i tancament de la connexió en cas d'error.
 - Ús d'IA: ChatGPT ha ajudat a revisar el codi i ha proposat millores en la gestió d'errors.
@@ -244,10 +244,14 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 | Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
 | --- | --- | --- | --- |
 | Arrencada del projecte | Eclipse i Maven | Esquema inicialitzat i inventari obert | Missatge d'inicialització |
-| Operació de modificació | Pendent | Pendent | — |
+| Operació de modificació | Producte existent, estoc 0 i després superior a 0 | Estoc actualitzat i disponibilitat modificada | ISSUE-05 |
 | Consulta de dades | Consola H2 | Dues taules, àlies registrat i tres productes sense duplicats | Comprovació descrita a la ISSUE-03 |
-| Cas d'error controlat | Pendent | Pendent | — |
-| Operació agrupada o transacció | Pendent | Pendent | — |
+| Cas d'error controlat | URL incorrecta, nom buit, producte duplicat i preu no numèric | Missatges d'error i recuperació posterior | ISSUE-11 |
+| Operació agrupada o transacció | Canvi d'estoc vàlid i error controlat després de l'actualització | Commit amb historial, rollback sense canvis i autoCommit restaurat | ISSUE-09 |
+| Procediment amb paràmetres | Estoc 3, 5 i -1 | Alerta, sense alerta i error respectivament | ISSUE-10 |
+| Inserció de productes | Producte vàlid i dades incorrectes | Inserció correcta i errors de validació | [img/ISSUE-04](img/ISSUE-04) |
+| Eliminació de productes | Producte SSD 1TB | Producte eliminat de la taula | ISSUE-06 |
+| Consulta d'inventari | Inventari i cerca per nom | Dades recuperades com a objectes Product | ISSUE-07 |
 
 ## Decisions i dubtes de l'equip
 
@@ -255,7 +259,15 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 | --- | --- | --- | --- | --- |
 | 2026-11-23 | RA2-ISSUE-03 | Evitar duplicats | 'IF NOT EXISTS' i seed només amb la taula buida | [19a68f4](https://github.com/HugoLimoPasc/ComputerCenterShop_v1_javafx_starter_HLNDYN/commit/19a68f4) |
 | 2026-11-23 | RA2-ISSUE-03 | Error de càrrega JavaFX | Eliminat 'columnResizePolicy' de 'ShopView.fxml' durant les proves | Arrencada correcta |
-| 2026-11-24 | RA2-ISSUE-03 | H2 no troba la classe Java de l'àlies | Registre verificat amb 'SCRIPT NODATA'; execució de l'àlies no verificada | Comprovació descrita a la ISSUE-03 |
+| 2026-11-24 | RA2-ISSUE-03 | H2 no troba la classe Java de l'àlies | Registre verificat amb 'SCRIPT NODATA'; execució comprovada posteriorment a la ISSUE-10 | Comprovació descrita a la ISSUE-03 |
+| — | RA2-ISSUE-04 | Evitar dades incorrectes | Validacions i PreparedStatement | ISSUE-04 |
+| — | RA2-ISSUE-05 | Actualitzar disponibilitat | Actualitzar stock i available en una consulta | ISSUE-05 |
+| — | RA2-ISSUE-07 | Convertir resultats en objectes | mapProduct() i ResultSet | ISSUE-07 |
+| — | RA2-ISSUE-08 | Tancar recursos JDBC | try-with-resources i disconnect() | ISSUE-08 |
+| — | RA2-ISSUE-09 | Evitar canvis parcials | Commit, rollback i restauració d'autoCommit | ISSUE-09 |
+| — | RA2-ISSUE-10 | Consultar el límit d'estoc | CallableStatement i àlies STOCK_ALERT_LIMIT | ISSUE-10 |
+| — | RA2-ISSUE-11 | Gestionar errors de connexió i operacions | Excepcions amb missatges clars i conservació de la causa | ISSUE-11 |
+
 
 ## Ús responsable d'IA
 
@@ -265,12 +277,12 @@ Si n'heu fet ús, anoteu a l'*issue* corresponent què heu preguntat, què heu c
 
 ## Abans de donar la pràctica per preparada
 
-- [ ] Els *issues* P0 tenen un resultat comprovat o una incidència explicada.
-- [ ] El repositori conté *commits* que permeten seguir el treball de l'equip.
-- [ ] Les proves de funcionament tenen evidències enllaçades.
-- [ ] Les decisions sobre connector, consultes, recursos, transaccions i procediments estan explicades amb paraules pròpies.
-- [ ] Tots els integrants poden defensar individualment les decisions tècniques del repositori.
-- [ ] El README no inclou solucions copiades ni contingut fora de l'abast de RA2.
+- [x] Els *issues* P0 tenen un resultat comprovat o una incidència explicada.
+- [x] El repositori conté *commits* que permeten seguir el treball de l'equip.
+- [x] Les proves de funcionament tenen evidències enllaçades.
+- [x] Les decisions sobre connector, consultes, recursos, transaccions i procediments estan explicades amb paraules pròpies.
+- [x] Tots els integrants poden defensar individualment les decisions tècniques del repositori.
+- [x] El README no inclou solucions copiades ni contingut fora de l'abast de RA2.
 
 ---
 
