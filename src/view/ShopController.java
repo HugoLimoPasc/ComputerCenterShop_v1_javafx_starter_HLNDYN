@@ -1,6 +1,7 @@
 package view;
 
 import java.util.ArrayList;
+import java.sql.SQLException;
 
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -60,13 +61,22 @@ public class ShopController {
 	}
 
 	void setProductService(ProductJdbcService productService) {
-		this.productService = productService;
-		refreshInventory();
+	    this.productService = productService;
+
+	    try {
+	        refreshInventory();
+	    } catch (Exception e) {
+	        showError(e);
+	    }
 	}
 
 	@FXML
 	private void handleRefresh() {
-		refreshInventory();
+	    try {
+	        refreshInventory();
+	    } catch (Exception e) {
+	        showError(e);
+	    }
 	}
 
 	@FXML
@@ -135,14 +145,12 @@ public class ShopController {
 		}
 	}
 
-	private void refreshInventory() {
-		try {
-			ArrayList<Product> inventory = productService.getInventory();
-			inventoryTable.setItems(FXCollections.observableArrayList(inventory));
-			showStatus("Inventari carregat: " + inventory.size() + " productes.");
-		} catch (Exception e) {
-			showError(e);
-		}
+	private void refreshInventory() throws SQLException {
+
+	    ArrayList<Product> inventory = productService.getInventory();
+	    inventoryTable.setItems(FXCollections.observableArrayList(inventory));
+
+	    showStatus("Inventari carregat: " + inventory.size() + " productes.");
 	}
 
 	private String resolveProductName() {
@@ -175,6 +183,20 @@ public class ShopController {
 	}
 
 	private void showError(Exception e) {
-		statusLabel.setText("Error: " + e.getMessage());
+
+	    e.printStackTrace();
+
+	    if (e instanceof NumberFormatException) {
+	        showStatus("Error: introdueix un valor numeric valid.");
+
+	    } else if (e instanceof IllegalArgumentException) {
+	        showStatus("Error de dades: " + e.getMessage());
+
+	    } else if (e instanceof SQLException) {
+	        showStatus("Error de base de dades: " + e.getMessage());
+
+	    } else {
+	        showStatus("Error en l'operacio: " + e.getMessage());
+	    }
 	}
 }

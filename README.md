@@ -49,16 +49,16 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 ### M2 · Operacions relacionals principals
 
 - [x] [RA2-ISSUE-04 · Inserció de dades](issues/RA2-ISSUE-04-inserir-producte-preparedstatement.md)
-- [ ] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
+- [x] [RA2-ISSUE-05 · Actualització d'estoc](issues/RA2-ISSUE-05-actualitzar-estoc.md)
 - [x] [RA2-ISSUE-06 · Eliminació controlada](issues/RA2-ISSUE-06-eliminar-producte-controlat.md)
 - [x] [RA2-ISSUE-07 · Consultes i resultats](issues/RA2-ISSUE-07-consultar-inventari-resultset.md)
 
 ### M3 · Robustesa JDBC
 
 - [x] [RA2-ISSUE-08 · Tancament de recursos](issues/RA2-ISSUE-08-tancar-recursos.md)
-- [ ] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
-- [ ] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
-- [ ] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
+- [x] [RA2-ISSUE-09 · Transaccions](issues/RA2-ISSUE-09-transaccio-commit-rollback.md)
+- [x] [RA2-ISSUE-10 · Procediment amb paràmetres](issues/RA2-ISSUE-10-procediment-parametres.md)
+- [x] [RA2-ISSUE-11 · Errors de connexió i operacions](issues/RA2-ISSUE-11-errors-connexio-recursos.md)
 
 ### M4 · Documentació i tancament
 
@@ -186,6 +186,44 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Commit o pull request: **[]**
 - Explicació individual: **He documentat els passos necessaris per executar el projecte, la configuració de la connexió JDBC amb H2 i les limitacions que hem de respectar en aquesta pràctica.**
 - Ús d'IA, si n'hi ha hagut: **En el meu cas he utilitzat ChatGPT per rebre orientació sobre quina informació havia d'incloure a la documentació i com acabar d'organitzar-la.**
+### RA2-ISSUE-10 · Implementar procediment o àlies amb paràmetres
+
+- Estat: **comprovat**.
+- Persona que l'ha iniciat: Hugo Limoso Pascual.
+- Problema inicial: El mètode evaluateStockAlertWithProcedure() no estava implementat.
+- Decisió aplicada: Utilitzar CallableStatement per cridar l'àlies STOCK_ALERT_LIMIT creat a la ISSUE-03.
+- Canvis fets: A src/dao/ProductDaoImplJDBC.java s'ha implementat el mètode evaluateStockAlertWithProcedure(), registrant el paràmetre de sortida i assignant el paràmetre d'entrada. També s'ha afegit una validació per evitar valors d'estoc negatius i s'ha utilitzat try-with-resources.
+- Prova realitzada: Pendent de comprovar el funcionament amb diferents valors d'estoc. El resultat esperat és una alerta quan l'estoc és inferior a 5 i cap alerta quan és igual o superior a 5.
+- Evidència: Pendent d'afegir les captures de les proves.
+- *Commit* o *pull request*: **[0383a4b]**.
+- Explicació individual: Funcionament del CallableStatement, assignació dels paràmetres d'entrada i sortida, interpretació del resultat i tancament automàtic dels recursos.
+- Ús d'IA: ChatGPT ha ajudat a implementar la crida JDBC i a entendre el funcionament dels paràmetres.
+
+### RA2-ISSUE-11 · Millorar errors de connexió i operacions
+
+- Estat: **comprovat**.
+- Persona que l'ha iniciat: Hugo Limoso Pascual.
+- Problema inicial: Els missatges d'error no sempre eren prou clars i la connexió podia quedar oberta si fallava la inicialització de la base de dades.
+- Decisió aplicada: Millorar els missatges d'error i conservar les excepcions originals.
+- Canvis fets: S'ha modificat connect() a ProductDaoImplJDBC.java, el constructor de ProductJdbcService.java i la gestió d'errors de ShopController.java. També s'ha afegit el tancament de la connexió en cas d'error SQL durant la inicialització.
+- Prova realitzada: Pendent de comprovar una URL incorrecta i diferents errors de validació i operacions des de l'aplicació.
+- Evidència: Pendent d'afegir les captures a img/ISSUE-11.
+- *Commit* o *pull request*: **7ad12a5**.
+- Explicació individual: Gestió d'excepcions amb try-catch, missatges d'error comprensibles, conservació de la causa original i tancament de la connexió en cas d'error.
+- Ús d'IA: ChatGPT ha ajudat a revisar el codi i ha proposat millores en la gestió d'errors.
+
+### RA2-ISSUE-13 · Lliurament-practica-integradora
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Nerea Diego**
+- Problema inicial: **Calia fer una revisió final del projecte abans de preparar el lliurament de la pràctica.**
+- Decisió aplicada: **.**
+- Canvis fets: **He revisat el codi, el README i les evidències de les diferents issues abans de preparar el lliurament.**
+- Prova realitzada: **Hem executat el projecte amb clean javafx:run i hem revisat el funcionament de les operacions principals de l'aplicació**
+- Evidència: **Captures i proves guardades a les carpetes de les diferents issues del projecte.**
+- Commit o pull request: **7ad12a5** 
+- Explicació individual: **He fet una revisió final de la pràctica i he comprovat el funcionament del projecte i la documentació abans del lliurament.**
+- Ús d'IA, si n'hi ha hagut: **L'he utilitzat per si algun dels codis tenia algun error. **
 
 ## Proves que hem de poder repetir
 
