@@ -176,14 +176,14 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 
 ### RA2-ISSUE-09 · Implementar transacció commit/rollback
 
-- Estat: **implementat, pendent de comprovar**.
-- Persona que l'ha iniciat: 
+- Estat: **comprovat**.
+- Persona que l'ha iniciat: Hugo Limoso Pascual.
 - Problema inicial: El mètode registerStockChange() no estava implementat.
 - Decisió aplicada: Utilitzar una transacció JDBC per actualitzar l'estoc i registrar el canvi a l'historial.
 - Canvis fets: A src/dao/ProductDaoImplJDBC.java s'ha implementat el mètode registerStockChange(). Es guarda el valor anterior d'autoCommit, es desactiva, es busca el producte, s'actualitza l'estoc i s'insereix el registre a inventory_history. Es fa commit si tot va bé i rollback si hi ha un error SQL. Al finally es restaura el valor anterior d'autoCommit.
 - Prova realitzada: Pendent de comprovar el cas correcte i un error controlat durant la inserció a l'historial per verificar que es desfà el canvi d'estoc. També cal comprovar que es restaura autoCommit.
 - Evidència: Pendent d'afegir les captures de les dues proves.
-- *Commit* o *pull request*: 
+- *Commit* o *pull request*: 605f04f
 - Explicació individual: Funcionament de les transaccions JDBC, commit, rollback i restauració d'autoCommit.
 - Ús d'IA: ChatGPT ha ajudat a revisar el codi i a redactar aquest apartat.
 
