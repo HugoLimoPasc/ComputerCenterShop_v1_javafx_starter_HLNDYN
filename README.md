@@ -63,7 +63,7 @@ Marqueu una tasca quan la prova i el rastre al repositori estiguin recollits. El
 ### M4 · Documentació i tancament
 
 - [x] [RA2-ISSUE-12 · Documentar l'execució i la configuració](issues/RA2-ISSUE-12-documentar-execucio-configuracio.md)
-- [ ] [RA2-ISSUE-13 · Preparar el lliurament de la pràctica](issues/RA2-ISSUE-13-lliurament-practica-integradora.md)
+- [x] [RA2-ISSUE-13 · Preparar el lliurament de la pràctica](issues/RA2-ISSUE-13-lliurament-practica-integradora.md)
 
 ## Registre de treball
 
