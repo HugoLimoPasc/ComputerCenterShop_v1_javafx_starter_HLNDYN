@@ -193,7 +193,7 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Canvis fets: **He revisat el codi, el README i les evidències de les diferents issues abans de preparar el lliurament.**
 - Prova realitzada: **Hem executat el projecte amb clean javafx:run i hem revisat el funcionament de les operacions principals de l'aplicació**
 - Evidència: **Captures i proves guardades a les carpetes de les diferents issues del projecte.**
-- Commit o pull request: **7ad12a5**
+- Commit o pull request: **7ad12a5** 
 - Explicació individual: **He fet una revisió final de la pràctica i he comprovat el funcionament del projecte i la documentació abans del lliurament.**
 - Ús d'IA, si n'hi ha hagut: **L'he utilitzat per si algun dels codis tenia algun error. **
 
