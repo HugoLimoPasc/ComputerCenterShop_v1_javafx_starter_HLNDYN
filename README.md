@@ -184,6 +184,19 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Explicació individual: Gestió d'excepcions amb try-catch, missatges d'error comprensibles, conservació de la causa original i tancament de la connexió en cas d'error.
 - Ús d'IA: ChatGPT ha ajudat a revisar el codi i ha proposat millores en la gestió d'errors.
 
+### RA2-ISSUE-13 · Lliurament-practica-integradora
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Nerea Diego**
+- Problema inicial: **Calia fer una revisió final del projecte abans de preparar el lliurament de la pràctica.**
+- Decisió aplicada: **.**
+- Canvis fets: **He revisat el codi, el README i les evidències de les diferents issues abans de preparar el lliurament.**
+- Prova realitzada: **Hem executat el projecte amb clean javafx:run i hem revisat el funcionament de les operacions principals de l'aplicació**
+- Evidència: **Captures i proves guardades a les carpetes de les diferents issues del projecte.**
+- Commit o pull request: **7ad12a5**
+- Explicació individual: **He fet una revisió final de la pràctica i he comprovat el funcionament del projecte i la documentació abans del lliurament.**
+- Ús d'IA, si n'hi ha hagut: **L'he utilitzat per si algun dels codis tenia algun error. **
+
 ## Proves que hem de poder repetir
 
 | Cas que comprovem | Dades o condicions inicials | Resultat observat | Evidència |
