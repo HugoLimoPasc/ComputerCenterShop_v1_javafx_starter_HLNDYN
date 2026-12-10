@@ -174,18 +174,19 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - Ús d'IA: ChatGPT ha ajudat a revisar el codi i ha proposat una millora del mètode disconnect().
 
 
-### RA2-ISSUE-12 · Documentar execució i configuració
+### RA2-ISSUE-09 · Implementar transacció commit/rollback
 
-- Estat: **comprovat**
-- Persona que l'ha iniciat: **Yoselin Necpas**
-- Problema inicial: ** En aquest cas faltar documentar de manera clara com configurar i executar el projecte, quin connector utilitza i quines limitacions té la pràctica.**
-- Decisió aplicada: **Hem decidit completar el README amb la informació necessària per poder executar el projecte i entendre com funciona la connexió amb la base de dades.**
-- Canvis fets: **He actualitzat la documentació del README.md, afegint informació sobre la configuració de Java, JavaFX, Maven i H2, el connector JDBC utilitzat i les instruccions per executar l'aplicació des d'Eclipse. També hem indicat les issues de codi treballades i les tecnologies que no formen part de la pràctica.**
-- Prova realitzada: **He revisat les instruccions del README i he comprovat que el projecte es pot executar des d'Eclipse amb l'opció Maven build i el comandament clean javafx:run.**
-- Evidència: **README.md del repositori, apartats «Punt de partida», on es troba la informació de configuració, execució i limitacions del projecte.**
-- Commit o pull request: **[]**
-- Explicació individual: **He documentat els passos necessaris per executar el projecte, la configuració de la connexió JDBC amb H2 i les limitacions que hem de respectar en aquesta pràctica.**
-- Ús d'IA, si n'hi ha hagut: **En el meu cas he utilitzat ChatGPT per rebre orientació sobre quina informació havia d'incloure a la documentació i com acabar d'organitzar-la.**
+- Estat: **implementat, pendent de comprovar**.
+- Persona que l'ha iniciat: 
+- Problema inicial: El mètode registerStockChange() no estava implementat.
+- Decisió aplicada: Utilitzar una transacció JDBC per actualitzar l'estoc i registrar el canvi a l'historial.
+- Canvis fets: A src/dao/ProductDaoImplJDBC.java s'ha implementat el mètode registerStockChange(). Es guarda el valor anterior d'autoCommit, es desactiva, es busca el producte, s'actualitza l'estoc i s'insereix el registre a inventory_history. Es fa commit si tot va bé i rollback si hi ha un error SQL. Al finally es restaura el valor anterior d'autoCommit.
+- Prova realitzada: Pendent de comprovar el cas correcte i un error controlat durant la inserció a l'historial per verificar que es desfà el canvi d'estoc. També cal comprovar que es restaura autoCommit.
+- Evidència: Pendent d'afegir les captures de les dues proves.
+- *Commit* o *pull request*: 
+- Explicació individual: Funcionament de les transaccions JDBC, commit, rollback i restauració d'autoCommit.
+- Ús d'IA: ChatGPT ha ajudat a revisar el codi i a redactar aquest apartat.
+
 ### RA2-ISSUE-10 · Implementar procediment o àlies amb paràmetres
 
 - Estat: **comprovat**.
@@ -211,6 +212,19 @@ Dupliqueu aquest bloc per a cada *issue* que completeu. Escriviu amb les vostres
 - *Commit* o *pull request*: **7ad12a5**.
 - Explicació individual: Gestió d'excepcions amb try-catch, missatges d'error comprensibles, conservació de la causa original i tancament de la connexió en cas d'error.
 - Ús d'IA: ChatGPT ha ajudat a revisar el codi i ha proposat millores en la gestió d'errors.
+
+### RA2-ISSUE-12 · Documentar execució i configuració
+
+- Estat: **comprovat**
+- Persona que l'ha iniciat: **Yoselin Necpas**
+- Problema inicial: ** En aquest cas faltar documentar de manera clara com configurar i executar el projecte, quin connector utilitza i quines limitacions té la pràctica.**
+- Decisió aplicada: **Hem decidit completar el README amb la informació necessària per poder executar el projecte i entendre com funciona la connexió amb la base de dades.**
+- Canvis fets: **He actualitzat la documentació del README.md, afegint informació sobre la configuració de Java, JavaFX, Maven i H2, el connector JDBC utilitzat i les instruccions per executar l'aplicació des d'Eclipse. També hem indicat les issues de codi treballades i les tecnologies que no formen part de la pràctica.**
+- Prova realitzada: **He revisat les instruccions del README i he comprovat que el projecte es pot executar des d'Eclipse amb l'opció Maven build i el comandament clean javafx:run.**
+- Evidència: **README.md del repositori, apartats «Punt de partida», on es troba la informació de configuració, execució i limitacions del projecte.**
+- Commit o pull request: **[]**
+- Explicació individual: **He documentat els passos necessaris per executar el projecte, la configuració de la connexió JDBC amb H2 i les limitacions que hem de respectar en aquesta pràctica.**
+- Ús d'IA, si n'hi ha hagut: **En el meu cas he utilitzat ChatGPT per rebre orientació sobre quina informació havia d'incloure a la documentació i com acabar d'organitzar-la.**
 
 ### RA2-ISSUE-13 · Lliurament-practica-integradora
 
