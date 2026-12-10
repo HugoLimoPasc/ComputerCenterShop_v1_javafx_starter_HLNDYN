@@ -204,16 +204,23 @@ public class ProductDaoImplJDBC implements ProductDao {
 	@Override
 	public int updateStock(String name, int newStock) throws SQLException {
 		// TODO RA2-ISSUE-05: actualitzar stock i available segons newStock amb PreparedStatement.
-		String sql = "UPDATE products SET stock = ?, available = ? WHERE name = ?";
+	    String sql = "UPDATE products SET stock = ?, available = ? WHERE name = ?";
 
-	    try (PreparedStatement ps = requireConnection().prepareStatement(sql)) {
+	    try (PreparedStatement pstmt = requireConnection().prepareStatement(sql)) {
 
-	        ps.setInt(1, newStock);
-	        ps.setBoolean(2, newStock > 0);
-	        ps.setString(3, name);
+	        pstmt.setInt(1, newStock);
+	        pstmt.setBoolean(2, newStock > 0);
+	        pstmt.setString(3, name);
 
-	        return ps.executeUpdate();
+	        int rowsUpdated = pstmt.executeUpdate();
+
+	        if (rowsUpdated == 0) {
+	            throw new SQLException("El producte no existeix: " + name);
+	        }
+
+	        return rowsUpdated;
 	    }
+	
 		//throw pending("RA2-ISSUE-05 pendent: implementa actualitzacio d'estoc.");
 	}
 	
