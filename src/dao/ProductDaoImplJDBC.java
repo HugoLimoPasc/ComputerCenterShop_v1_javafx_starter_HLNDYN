@@ -24,15 +24,17 @@ public class ProductDaoImplJDBC implements ProductDao {
 
 	@Override
 	public void connect() throws SQLException {
-		String url = System.getProperty("computercenter.db.url", DEFAULT_DB_URL);
-		String user = System.getProperty("computercenter.db.user", DEFAULT_USER);
-		String password = System.getProperty("computercenter.db.password", DEFAULT_PASSWORD);
-		
-		conn = DriverManager.getConnection(url, user, password);
 
-		// TODO RA2-ISSUE-02: obrir la connexio amb DriverManager i guardar-la a conn.
-		// Pista: usa url, user i password, i comprova com es declara el connector al pom.xml.
-		// throw pending("RA2-ISSUE-02 pendent: implementa la connexio JDBC amb DriverManager.");
+	    String url = System.getProperty("computercenter.db.url", DEFAULT_DB_URL);
+	    String user = System.getProperty("computercenter.db.user", DEFAULT_USER);
+	    String password = System.getProperty("computercenter.db.password", DEFAULT_PASSWORD);
+
+	    try {
+	        conn = DriverManager.getConnection(url, user, password);
+	    } catch (SQLException e) {
+	        throw new SQLException(
+	                "No s'ha pogut connectar amb la base de dades.", e);
+	    }
 	}
 
 	@Override
@@ -312,11 +314,7 @@ public class ProductDaoImplJDBC implements ProductDao {
 	        return stmt.getInt(1) == 1;
 	    }
 	}
-	
 
-	
-	
-	
 	public static int stockAlertLimit(int stock) {
 		return stock < 5 ? 1 : 0;
 	}
